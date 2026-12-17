@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
-import { formatNGN, formatUSD, getProductImages } from '../data/products'
+import { getProductImages } from '../data/products'
+import PriceTag from './PriceTag'
 import { useCart } from '../context/CartContext'
 
 export default function ProductCard({ product }) {
   const { currency } = useCart()
   const [hovered, setHovered] = useState(false)
-  const price = currency === 'NGN' ? formatNGN(product.priceNGN) : formatUSD(product.priceUSD)
   const images = getProductImages(product, product.colors?.[0]?.name)
 
   return (
@@ -77,7 +77,7 @@ export default function ProductCard({ product }) {
             ))}
           </div>
         </div>
-        <span className="text-sm font-medium whitespace-nowrap self-start sm:shrink-0">{price}</span>
+        <PriceTag product={product} currency={currency} priceClassName="font-medium" className="text-sm self-start sm:shrink-0" />
       </div>
     </Link>
   )

@@ -72,6 +72,7 @@ export default function AdminProductDetail() {
           description: p.description || '',
           material: p.material || '',
           priceNGN: p.price_ngn_kobo / 100,
+          compareAtNGN: p.compare_at_price_ngn_kobo ? p.compare_at_price_ngn_kobo / 100 : '',
           category: p.category || '',
           category_id: p.category_id || matchedCategory?.id || '',
           collection_id: p.collection_id || '',
@@ -97,6 +98,12 @@ export default function AdminProductDetail() {
 
   const handleSave = async (e) => {
     e.preventDefault()
+    const nowPrice = Number(form.priceNGN)
+    const wasPrice = form.compareAtNGN === '' ? null : Number(form.compareAtNGN)
+    if (wasPrice != null && !(wasPrice > nowPrice)) {
+      setSaveMsg('Error: the original (crossed-out) price must be higher than the selling price. Clear it to remove the sale.')
+      return
+    }
     setSaving(true)
     setSaveMsg('')
     try {
@@ -105,6 +112,7 @@ export default function AdminProductDetail() {
         description: form.description,
         material: form.material,
         price_ngn_kobo: Math.round(form.priceNGN * 100),
+        compare_at_price_ngn_kobo: wasPrice != null ? Math.round(wasPrice * 100) : null,
         category: form.category,
         category_id: form.category_id || null,
         collection_id: form.collection_id || null,
@@ -361,7 +369,7 @@ export default function AdminProductDetail() {
         </div>
 
         <div>
-          <label className="text-xs text-grey block mb-1.5">Price (₦)</label>
+          <label className="text-xs text-grey block mb-1.5">Selling price (₦): what customers pay</label>
           <input
             type="number"
             min="0"
@@ -373,6 +381,41 @@ export default function AdminProductDetail() {
           <p className="text-[11px] text-grey mt-1">
             USD price is calculated live from this — no need to set it separately.
           </p>
+        </div>
+
+        <div className="border border-hairline p-4 bg-bone-dim/40">
+          <label className="text-xs text-grey block mb-1.5">Original price (₦): shown crossed out (optional)</label>
+          <input
+            type="number"
+            min="0"
+            step="1"
+            placeholder="Leave empty if not on sale"
+            value={form.compareAtNGN}
+            onChange={(e) => setForm({ ...form, compareAtNGN: e.target.value })}
+            className="w-full border border-hairline bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-blaze"
+          />
+          <p className="text-[11px] text-grey mt-1">
+            To put this product on sale, type the old price here and the new, lower price in the selling price above.
+          </p>
+          {form.compareAtNGN !== '' && Number(form.compareAtNGN) > Number(form.priceNGN) && Number(form.priceNGN) > 0 && (
+            <p className="text-sm mt-3">
+              Preview:{' '}
+              <span className="text-grey line-through">₦{Number(form.compareAtNGN).toLocaleString('en-NG')}</span>{' '}
+              <span className="font-medium">₦{Number(form.priceNGN).toLocaleString('en-NG')}</span>{' '}
+              <span className="text-[10px] tracking-[0.08em] uppercase bg-blaze text-bone px-1.5 py-0.5 font-medium">
+                -{Math.round((1 - Number(form.priceNGN) / Number(form.compareAtNGN)) * 100)}%
+              </span>
+            </p>
+          )}
+          {form.compareAtNGN !== '' && (
+            <button
+              type="button"
+              onClick={() => setForm({ ...form, compareAtNGN: '' })}
+              className="text-xs text-blaze underline underline-offset-4 mt-3"
+            >
+              Remove sale (clear original price)
+            </button>
+          )}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">

@@ -74,6 +74,15 @@ function assembleProduct(product, variants, images, usdRate, taxonomy = []) {
     collectionId: product.collection_id || null,
     priceNGN,
     priceUSD: priceNGN / usdRate,
+    // Original (crossed-out) price when the product is on sale, else null.
+    compareAtNGN:
+      product.compare_at_price_ngn_kobo && kobo_to_naira(product.compare_at_price_ngn_kobo) > priceNGN
+        ? kobo_to_naira(product.compare_at_price_ngn_kobo)
+        : null,
+    compareAtUSD:
+      product.compare_at_price_ngn_kobo && kobo_to_naira(product.compare_at_price_ngn_kobo) > priceNGN
+        ? kobo_to_naira(product.compare_at_price_ngn_kobo) / usdRate
+        : null,
 
     // Existing NEW badge
     isNew: product.is_new,

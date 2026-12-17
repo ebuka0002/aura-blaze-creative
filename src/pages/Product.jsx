@@ -5,6 +5,7 @@ import { formatNGN, formatUSD, getProductImages } from '../data/products'
 import { fetchProductBySlug, fetchAllProducts } from '../lib/products'
 import { useCart } from '../context/CartContext'
 import ProductCard from '../components/ProductCard'
+import PriceTag from '../components/PriceTag'
 import ReviewForm from '../components/ReviewForm'
 import SEO from '../components/SEO'
 import { getReviews, addReview } from '../data/reviews'
@@ -199,7 +200,7 @@ export default function Product() {
           )}
 
           <div className="flex items-baseline gap-3 mt-5">
-            <span className="text-2xl font-medium">{price}</span>
+            <PriceTag product={product} currency={currency} priceClassName="text-2xl font-medium" className="text-2xl" />
             <span className="text-sm text-grey">{secondaryPrice}</span>
           </div>
 

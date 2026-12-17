@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { X, Search as SearchIcon } from 'lucide-react'
-import { formatNGN, getProductImages } from '../data/products'
+import { getProductImages } from '../data/products'
+import PriceTag from './PriceTag'
 import { fetchAllProducts } from '../lib/products'
 
 export default function SearchOverlay({ open, onClose }) {
@@ -93,7 +94,7 @@ export default function SearchOverlay({ open, onClose }) {
                       />
                     </div>
                     <h3 className="text-sm font-medium">{p.name}</h3>
-                    <p className="text-sm text-grey mt-1">{formatNGN(p.priceNGN)}</p>
+                    <p className="text-sm text-grey mt-1"><PriceTag product={p} currency="NGN" showPercent={false} /></p>
                   </Link>
                 )
               })}

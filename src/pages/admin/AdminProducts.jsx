@@ -104,7 +104,12 @@ export default function AdminProducts() {
                     </Link>
                   </td>
                   <td className="px-5 py-4 text-grey capitalize">{p.category}</td>
-                  <td className="px-5 py-4">{formatKobo(p.price_ngn_kobo)}</td>
+                  <td className="px-5 py-4">
+                    {formatKobo(p.price_ngn_kobo)}
+                    {p.compare_at_price_ngn_kobo > p.price_ngn_kobo && (
+                      <span className="ml-2 text-xs text-grey line-through">{formatKobo(p.compare_at_price_ngn_kobo)}</span>
+                    )}
+                  </td>
                   <td className="px-5 py-4">
                     <span
                       className={`text-xs px-2 py-1 rounded-full ${
