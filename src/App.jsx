@@ -44,6 +44,7 @@ import AdminBroadcast from './pages/admin/AdminBroadcast'
 import AdminHomeBanners from './pages/admin/AdminHomeBanners'
 import AdminHomepageGallery from './pages/admin/AdminHomepageGallery'
 import AdminDailyDrip from './pages/admin/AdminDailyDrip'
+import AdminOptimizeImages from './pages/admin/AdminOptimizeImages'
 import DailyDrip from './pages/DailyDrip'
 import Unsubscribe from './pages/Unsubscribe'
 
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="homepage-banners" element={<AdminHomeBanners />} />
             <Route path="homepage-gallery" element={<AdminHomepageGallery />} />
             <Route path="daily-drip" element={<AdminDailyDrip />} />
+            <Route path="optimize-images" element={<AdminOptimizeImages />} />
           </Route>
         </Routes>
       ) : (

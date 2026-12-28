@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Package, ShoppingBag, Send, Tag, Mail, Image, Images, FolderTree, LogOut, Menu, X } from 'lucide-react'
+import { Package, ShoppingBag, Send, Tag, Mail, Image, Images, FolderTree, LogOut, Menu, X, Zap } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 const navLinkClass = ({ isActive }) =>
@@ -40,6 +40,9 @@ export default function AdminLayout() {
       </NavLink>
       <NavLink to="/admin/broadcast" className={navLinkClass} onClick={onNavigate}>
         <Send size={16} /> Broadcast
+      </NavLink>
+      <NavLink to="/admin/optimize-images" className={navLinkClass} onClick={onNavigate}>
+        <Zap size={16} /> Optimize Images
       </NavLink>
       
     </>
