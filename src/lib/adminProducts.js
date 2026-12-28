@@ -1,17 +1,19 @@
 import { supabase } from './supabase'
+import { compressImage } from './compressImage'
 
 const STORAGE_BUCKET = 'products-images'
 
 // Uploads a single image file to Supabase Storage under a folder named
 // after the product's slug, and returns its public URL.
-export async function uploadProductImage(productSlug, file) {
+export async function uploadProductImage(productSlug, originalFile) {
+  const file = await compressImage(originalFile, { maxSize: 1600 })
   const ext = file.name.split('.').pop().toLowerCase()
   const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
   const path = `${productSlug}/${safeName}`
 
   const { error: uploadError } = await supabase.storage
     .from(STORAGE_BUCKET)
-    .upload(path, file, { cacheControl: '3600', upsert: false })
+    .upload(path, file, { cacheControl: '31536000', upsert: false, contentType: file.type })
 
   if (uploadError) throw uploadError
 

@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { compressImage } from './compressImage'
 
 const STORAGE_BUCKET = 'products-images'
 
@@ -31,10 +32,11 @@ export async function deleteHeroSlide(id) {
   if (error) throw error
 }
 
-export async function uploadHeroSlideImage(file) {
+export async function uploadHeroSlideImage(originalFile) {
+  const file = await compressImage(originalFile, { maxSize: 2000, quality: 0.8 })
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
   const path = `hero-slides/hero-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
-  const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type })
+  const { error } = await supabase.storage.from(STORAGE_BUCKET).upload(path, file, { cacheControl: '31536000', upsert: false, contentType: file.type })
   if (error) throw error
   const { data } = supabase.storage.from(STORAGE_BUCKET).getPublicUrl(path)
   if (!data?.publicUrl) throw new Error('Could not create a public image URL.')

@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { compressImage } from './compressImage'
 
 const STORAGE_BUCKET = 'products-images'
 
@@ -25,14 +26,15 @@ export async function fetchDailyDripsAdmin() {
   return data || []
 }
 
-export async function uploadDailyDripImage(file) {
+export async function uploadDailyDripImage(originalFile) {
+  const file = await compressImage(originalFile, { maxSize: 1600 })
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
   const path = `daily-drips/drip-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
 
   const { error } = await supabase.storage
     .from(STORAGE_BUCKET)
     .upload(path, file, {
-      cacheControl: '3600',
+      cacheControl: '31536000',
       upsert: false,
       contentType: file.type,
     })

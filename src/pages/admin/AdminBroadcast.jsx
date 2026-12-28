@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { compressImage } from '../../lib/compressImage'
 import {
   Send,
   Users,
@@ -127,8 +128,9 @@ export default function AdminBroadcast() {
     setUploadingImage(true)
 
     try {
+      const uploadFile = await compressImage(imageFile, { maxSize: 1200, quality: 0.82, type: 'image/jpeg' })
       const extension =
-        imageFile.name.split('.').pop()?.toLowerCase() ||
+        uploadFile.name.split('.').pop()?.toLowerCase() ||
         'jpg'
 
       const fileName = `broadcast-${Date.now()}-${Math.random()
@@ -140,10 +142,10 @@ export default function AdminBroadcast() {
       const { error: uploadError } =
         await supabase.storage
           .from('broadcast-images')
-          .upload(filePath, imageFile, {
-            cacheControl: '3600',
+          .upload(filePath, uploadFile, {
+            cacheControl: '31536000',
             upsert: false,
-            contentType: imageFile.type,
+            contentType: uploadFile.type,
           })
 
       if (uploadError) {

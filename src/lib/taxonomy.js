@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { compressImage } from './compressImage'
 
 // ============================================================
 // FALLBACK TAXONOMY
@@ -411,13 +412,14 @@ export async function deleteCategory(id) {
 
 export async function uploadCollectionImage(
   slug,
-  file
+  originalFile
 ) {
-  if (!file) {
+  if (!originalFile) {
     throw new Error(
       'No collection image selected.'
     )
   }
+  const file = await compressImage(originalFile, { maxSize: 1600 })
 
   const extension =
     file.name
@@ -435,7 +437,7 @@ export async function uploadCollectionImage(
       filePath,
       file,
       {
-        cacheControl: '3600',
+        cacheControl: '31536000',
         upsert: false,
         contentType:
           file.type || 'image/jpeg',
